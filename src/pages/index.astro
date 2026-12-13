@@ -1,0 +1,226 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Publication from "../components/Publication.astro";
+import { publications } from "../data/publications";
+import { profile } from "../data/profile";
+const years = [...new Set(publications.map((p) => p.year))];
+---
+
+<Base>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="wordmark" href="#about">
+        Dongchan Min<span class="wordmark-dot">.</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#vmonster">VMONSTER</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="profile" aria-label="Profile">
+      <img
+        class="portrait"
+        src="/assets/dongchan-min.jpeg"
+        width="192"
+        height="192"
+        alt="Dongchan Min"
+        fetchpriority="high"
+      />
+      <div class="profile-details">
+        <p class="profile-name">Dongchan Min</p>
+        <p class="profile-role">
+          Founder & CEO
+          <br />
+          <a href={profile.companyUrl}>VMONSTER</a>
+        </p>
+        <div class="profile-rule"></div>
+        <div class="social-links">
+          <a href={`mailto:${profile.email}`}>
+            <Icon name="mail" />
+            Email
+            <Icon name="arrow" />
+          </a>
+          <a href={profile.scholar}>
+            <Icon name="scholar" />
+            Google Scholar
+            <Icon name="arrow" />
+          </a>
+          <a href={profile.github}>
+            <Icon name="github" />
+            GitHub
+            <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section id="about" class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">ENTREPRENEUR & AI RESEARCHER</p>
+        <h1 id="intro-title">
+          Dongchan Min<span class="title-dot">.</span>
+        </h1>
+        <p class="intro-lead">
+          Building AI that connects
+          <br class="desktop-break" /> conversation to action.
+        </p>
+        <div class="bio">
+          <p>
+            I am the founder and CEO of{" "}
+            <a href={profile.companyUrl}>VMONSTER</a>, where we build AI voice
+            agents that communicate naturally with people and carry out
+            real-world tasks. I am also a Ph.D. candidate in Artificial Intelligence
+            at KAIST.
+          </p>
+          <p>
+            My research has explored speech synthesis, audio-driven visual
+            generation, and meta-learning. I have conducted research at the{" "}
+            <a href="https://www.mlai-kaist.com/">
+              Machine Learning and Artificial Intelligence Lab
+            </a>{" "}
+            at KAIST, advised by{" "}
+            <a href="https://www.sungjuhwang.com/">Prof. Sung Ju Hwang</a>.
+          </p>
+          <p>
+            I received my M.S. in Artificial Intelligence from KAIST in 2021 and my B.S.
+            from KAIST in 2020, majoring in Electronic Engineering and Business
+            Management.
+          </p>
+        </div>
+        <div class="topic-list" aria-label="Research areas">
+          <span>Speech synthesis</span>
+          <span>Visual generation</span>
+          <span>Meta-learning</span>
+        </div>
+      </section>
+
+      <section
+        id="vmonster"
+        class="company-section"
+        aria-labelledby="company-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">WHAT I’M BUILDING</p>
+          <span class="section-index" aria-hidden="true">
+            01
+          </span>
+        </div>
+        <div class="company-card">
+          <div class="company-top">
+            <h2 id="company-title">
+              <img class="company-logo" src="/assets/vmonster-logo.png" alt="VMONSTER" width="148" height="20" loading="lazy" />
+            </h2>
+            <span class="role-label">Founder & CEO</span>
+          </div>
+          <p class="company-statement">
+            Natural conversations.
+            <br />
+            Real-world work.
+          </p>
+          <p>
+            VMONSTER develops AI voice agents that automate customer
+            interactions and routine phone-based operations. We help businesses
+            improve operational efficiency and customer experience through
+            conversational AI.
+          </p>
+          <div class="company-bottom">
+            <span>Voice AI · Customer experience · Automation</span>
+            <a href={profile.companyUrl}>
+              Visit VMONSTER
+              <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="publications"
+        class="publications-section"
+        aria-labelledby="publications-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">RESEARCH</p>
+          <span class="section-index" aria-hidden="true">
+            02
+          </span>
+        </div>
+        <div class="section-title-row">
+          <h2 id="publications-title">Publications</h2>
+          <a class="text-link" href={profile.scholar}>
+            Google Scholar
+            <Icon name="arrow" />
+          </a>
+        </div>
+        <p class="section-note">
+          Speech, visual generation, and learning to adapt.
+          <br />
+          <span>* Equal contribution.</span>
+        </p>
+        {years.map((year) => (
+          <div class="publication-year-group">
+            <h3 class="year-label">{year}</h3>
+            <div class="year-papers">
+              {publications
+                .filter((p) => p.year === year)
+                .map((paper) => (
+                  <Publication paper={paper} />
+                ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section
+        id="experience"
+        class="experience-section"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">BACKGROUND</p>
+          <span class="section-index" aria-hidden="true">
+            03
+          </span>
+        </div>
+        <h2 id="experience-title">Experience & education</h2>
+        <div class="experience-row">
+          <span class="experience-period">Current</span>
+          <div>
+            <h3>VMONSTER</h3>
+            <p>Founder & CEO</p>
+          </div>
+        </div>
+        <div class="experience-row">
+          <span class="experience-period">Current</span>
+          <div>
+            <h3>KAIST AI</h3>
+            <p>Ph.D. candidate in Artificial Intelligence</p>
+          </div>
+        </div>
+        <div class="experience-row">
+          <span class="experience-period">2020–2021</span>
+          <div>
+            <h3>KAIST AI</h3>
+            <p>M.S. in Artificial Intelligence</p>
+          </div>
+        </div>
+        <div class="experience-row">
+          <span class="experience-period">2020</span>
+          <div>
+            <h3>KAIST</h3>
+            <p>B.S. in Electronic Engineering & Business Management</p>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>© {new Date().getUTCFullYear()} Dongchan Min</span>
+        <a href="#about">Back to top ↑</a>
+      </footer>
+    </main>
+  </div>
+</Base>

@@ -1,0 +1,38 @@
+---
+import type { Publication } from "../data/publications";
+import Icon from "./Icon.astro";
+interface Props {
+  paper: Publication;
+}
+const { paper } = Astro.props;
+---
+
+<article class="publication" id={paper.id}>
+  <div class="publication-meta">
+    <span>{paper.venue}</span>
+    {paper.kind === "Preprint" && (
+      <span class="paper-kind">{paper.kind}</span>
+    )}
+  </div>
+  <h3>
+    <a href={paper.links[0].href}>{paper.title}</a>
+  </h3>
+  <p class="authors">
+    {paper.authors.map((author, i) => (
+      <Fragment>
+        {i > 0 && ", "}
+        {author === "Dongchan Min" ? <strong>{author}</strong> : author}
+        {paper.equalContribution?.includes(author) && <sup>*</sup>}
+      </Fragment>
+    ))}
+  </p>
+  <p class="paper-description">{paper.description}</p>
+  <div class="paper-links">
+    {paper.links.map((link) => (
+      <a href={link.href}>
+        {link.label}
+        <Icon name="arrow" />
+      </a>
+    ))}
+  </div>
+</article>
