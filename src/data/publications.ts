@@ -6,6 +6,7 @@ export interface Publication {
   venue: string;
   kind: "Conference" | "Workshop" | "Preprint";
   description: string;
+  thumbnail: string;
   links: { label: string; href: string }[];
   equalContribution?: string[];
 }
@@ -15,6 +16,7 @@ export interface Publication {
 export const publications: Publication[] = [
   {
     id: "float",
+    thumbnail: "/assets/publications/float.webp",
     year: 2025,
     title:
       "FLOAT: Generative Motion Latent Flow Matching for Audio-driven Talking Portrait",
@@ -34,6 +36,7 @@ export const publications: Publication[] = [
   },
   {
     id: "export3d",
+    thumbnail: "/assets/publications/export3d.webp",
     year: 2024,
     title:
       "Learning to Generate Conditional Tri-plane for 3D-aware Expression Controllable Portrait Animation",
@@ -52,6 +55,7 @@ export const publications: Publication[] = [
   },
   {
     id: "stylelipsync",
+    thumbnail: "/assets/publications/stylelipsync.webp",
     year: 2023,
     title: "StyleLipSync: Style-based Personalized Lip-sync Video Generation",
     authors: ["Taekyung Ki", "Dongchan Min"],
@@ -70,6 +74,7 @@ export const publications: Publication[] = [
   },
   {
     id: "grad-stylespeech",
+    thumbnail: "/assets/publications/grad-stylespeech.webp",
     year: 2023,
     title:
       "Grad-StyleSpeech: Any-speaker Adaptive Text-to-Speech Synthesis with Diffusion Models",
@@ -83,6 +88,7 @@ export const publications: Publication[] = [
   },
   {
     id: "portrait-stylization",
+    thumbnail: "/assets/publications/portrait-stylization.webp",
     year: 2023,
     title:
       "Context-Preserving Two-Stage Video Domain Translation for Portrait Stylization",
@@ -104,6 +110,7 @@ export const publications: Publication[] = [
   },
   {
     id: "styletalker",
+    thumbnail: "/assets/publications/styletalker-framework.webp",
     year: 2022,
     title:
       "StyleTalker: One-shot Style-based Audio-driven Talking Head Video Generation",
@@ -117,6 +124,7 @@ export const publications: Publication[] = [
   },
   {
     id: "distortion-aware",
+    thumbnail: "/assets/publications/distortion-aware.webp",
     year: 2022,
     title:
       "Distortion-Aware Network Pruning and Feature Reuse for Real-time Video Segmentation",
@@ -135,6 +143,7 @@ export const publications: Publication[] = [
   },
   {
     id: "meta-stylespeech",
+    thumbnail: "/assets/publications/meta-stylespeech.webp",
     year: 2021,
     title: "Meta-StyleSpeech: Multi-Speaker Adaptive Text-to-Speech Generation",
     authors: ["Dongchan Min", "Dong Bok Lee", "Eunho Yang", "Sung Ju Hwang"],
@@ -152,6 +161,7 @@ export const publications: Publication[] = [
   },
   {
     id: "meta-gmvae",
+    thumbnail: "/assets/publications/meta-gmvae.webp",
     year: 2021,
     title: "Meta-GMVAE: Mixture of Gaussian VAE for Unsupervised Meta-Learning",
     authors: ["Dong Bok Lee", "Dongchan Min", "Seanie Lee", "Sung Ju Hwang"],

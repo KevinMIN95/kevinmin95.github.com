@@ -25,6 +25,8 @@ npm run dev
 - `src/pages/index.astro`: biography, VMONSTER introduction and background.
 - `src/styles/global.css`: responsive layout, typography and colors.
 - `public/assets/`: the profile photo and favicon served by Astro.
+- `public/assets/publications/`: locally stored WebP publication thumbnails.
+  Figure sources are recorded in `assets/publications/README.md`.
 
 The nine initial publication entries were checked against arXiv, PMLR, ECVA,
 the KAIST MLAI publication list and coauthor pages. Google Scholar could not be
