@@ -44,6 +44,19 @@ In GitHub repository settings, set **Pages → Source → GitHub Actions**.
 This repository includes deployment configuration; changing the remote settings
 and publishing are separate actions.
 
+## Search discovery
+
+The visible profile includes the Korean name `민동찬`; the page description also
+includes the alternate spelling `dongchanmin`. `Base.astro` includes ProfilePage/Person JSON-LD
+with the same aliases and links to the existing GitHub and Scholar profiles.
+The sitemap and robots endpoints derive their URLs from `astro.config.mjs`.
+
+After publishing, verify the site in Google Search Console, submit
+`https://kevinmin95.github.io/sitemap.xml`, and request indexing of the homepage
+through URL Inspection. This repository does not include Search Console account
+access or ownership verification. Crawl discovery and search ranking are not
+guaranteed by these changes.
+
 The previous Jekyll theme's original assets remain in `assets/` for reference.
 Only files under `public/` are copied to the production build.
 

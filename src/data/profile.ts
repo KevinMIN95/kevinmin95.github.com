@@ -1,5 +1,7 @@
 export const profile = {
   name: "Dongchan Min",
+  koreanName: "민동찬",
+  handle: "dongchanmin",
   role: "Founder & CEO",
   company: "VMONSTER",
   email: "dongchanmin@vmonster.io",

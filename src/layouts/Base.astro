@@ -1,8 +1,36 @@
 ---
 import "../styles/global.css";
-const title = "Dongchan Min — Founder & Researcher";
+import { profile } from "../data/profile";
+const title = `${profile.koreanName} (${profile.name}) | VMONSTER Founder & CEO`;
 const description =
-  "Dongchan Min, Founder & CEO of VMONSTER. Building AI voice agents for real-world work. Research in speech synthesis, visual generation and meta-learning.";
+  "민동찬(Dongchan Min, dongchanmin) — 브이몬스터 VMONSTER Founder & CEO, KAIST AI Ph.D. candidate. AI voice agents, speech synthesis, visual generation and meta-learning.";
+const url = new URL("/", Astro.site).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${url}#profile`,
+  url,
+  name: title,
+  inLanguage: "en",
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: profile.name,
+    alternateName: [profile.koreanName, profile.handle],
+    url,
+    image: new URL("/assets/dongchan-min.jpeg", url).href,
+    description,
+    jobTitle: profile.role,
+    worksFor: {
+      "@type": "Organization",
+      name: profile.company,
+      alternateName: "브이몬스터",
+      url: profile.companyUrl,
+    },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "KAIST" },
+    sameAs: [profile.github, profile.scholar],
+  },
+};
 ---
 
 <!doctype html>
@@ -11,6 +39,7 @@ const description =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="author" content={`${profile.name} (${profile.koreanName})`} />
     <meta name="theme-color" content="#f9fafb" />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
@@ -23,6 +52,7 @@ const description =
       content={new URL("/assets/dongchan-min.jpeg", Astro.site).href}
     />
     <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
     <title>{title}</title>
   </head>
   <body>
